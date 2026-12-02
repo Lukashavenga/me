@@ -1,27 +1,26 @@
-# README for CV Website
+# Lukas Havenga — CV
 
-## Overview
+My CV as a small static website: it opens on an engraved business card that turns over and unfolds into the full CV.
 
-Welcome to my CV website: [lukashavenga.github.io/me](https://lukashavenga.github.io/me/)
+Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/) (and on Cloudflare Pages).
 
-This site highlights my professional journey, technical skills, and personal interests. It's designed for anyone wanting a quick, organized glimpse into my engineering background, projects, and what drives me in both tech and life.
+## What's in here
 
-## Features
+| File | What it is |
+|---|---|
+| `index.html` | The whole site: markup, styles and the card and timeline scripts, no build step |
+| `bone.jpg`, `board.jpg`, `cotton.webp` | Seamless paper textures: card stock, green board, cotton paper |
+| `portrait.webp` | Portrait used in the CV header |
+| `og.jpg`, `favicon.svg` | Link preview image and icon |
+| `_headers` | Cache and security headers for Cloudflare Pages |
 
-- **Professional Summary**  
-  Learn about my story as a Senior Front-end Engineer, my transition toward management, and my enthusiasm for people development and psychology.
-- **Work Experience**  
-  Browse through details of my roles, key contributions, and achievements in the tech industry.
-- **Projects**  
-  See notable frontend projects, including descriptions, repositories, and live examples when available.
-- **Skills**  
-  Get a rundown of core frontend technologies, programming languages, soft skills, and my outlook on mentorship and leadership.
-- **Contact Info**  
-  Easily find contact information for networking, collaboration, or opportunities.
-- **Personal Interests**  
-  Find out about my favorite activities—gaming, D&D, weightlifting, listening to rock music, and my love for all things Lord of the Rings.
+## Details
 
-## Reach Out
-   Head to the contact section to connect or give feedback.
+- Plain HTML, CSS and a little JavaScript. Fonts come from Google Fonts (Instrument Serif, Cormorant SC, Geist).
+- Works on phones and respects reduced-motion settings.
+- Add `#cv` to the address to skip the card and open the CV directly.
 
-Thanks for stopping by!
+## Deploying
+
+- **GitHub Pages:** the workflow in `.github/workflows/static.yml` publishes the repo root on every push to `main`.
+- **Cloudflare Pages:** connect this repo, production branch `main`, no build command, output directory `/`.
