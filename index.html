@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#0E2420">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -123,7 +124,7 @@ h2.sec{margin:0 0 6px;font-family:"Instrument Serif",Georgia,serif;font-weight:4
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule)}
 .seg{position:absolute;top:0;height:44px;padding:0;border:0;background:none}
 .seg i{position:absolute;left:0;right:1px;top:13px;height:18px;border-radius:2px;background:var(--c);transform-origin:left;transform:scaleX(1);transition:transform .9s var(--ease),filter .2s}
-body.open .seg i{animation:grow 1.1s var(--ease) both;animation-delay:calc(var(--i)*110ms + 500ms)}
+.track.in .seg i{animation:grow 1.1s var(--ease) both;animation-delay:calc(var(--i)*110ms + 250ms)}
 @keyframes grow{from{transform:scaleX(0)}}
 .seg:hover i,.seg[aria-pressed=true] i{filter:brightness(1.15);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--c)}
 .seg b{position:absolute;left:0;bottom:46px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
@@ -227,6 +228,28 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
 .contact a:hover{background-size:100% 1px}
 .ring{transition:background-color .5s ease,color .5s ease}
 .ring:hover{background:var(--gold);color:var(--spruce)}
+.lamp{position:relative;isolation:isolate}
+.lamp::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(560px circle at var(--lx,50%) var(--ly,50%),rgba(243,223,162,.075),rgba(243,223,162,0) 70%);opacity:0;transition:opacity .9s ease}
+.lamp:hover::before{opacity:1}
+.rv{opacity:0}
+.rv.in{animation:reveal 1.1s var(--ease) both;animation-delay:calc(var(--rd,0)*90ms)}
+@keyframes reveal{from{opacity:0;translate:0 18px}to{opacity:1;translate:none}}
+h2.sec::after{content:"";display:block;width:56px;height:1px;margin-top:14px;background:#B8913A;transform-origin:0 50%;transition:transform 1.2s var(--ease) .35s}
+h2.sec.rv:not(.in)::after{transform:scaleX(0)}
+.track.rv .award{opacity:0}
+.track.in .award{animation:pop .7s var(--ease) 1.2s both}
+@keyframes pop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+.bar::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:linear-gradient(90deg,#A9842F,#F3DFA2);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.bar nav a{position:relative}
+.bar nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.bar nav a:hover::after,.bar nav a.on::after{transform:scaleX(1)}
+.bar nav a.on{color:var(--gold)}
+.front::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 62%);transform:translateX(-110%);animation:cardsheen 2s cubic-bezier(.45,0,.3,1) 1.2s both}
+@keyframes cardsheen{to{transform:translateX(110%)}}
+.builds .links a::after{content:"↗";display:inline-block;margin-left:5px;font-size:.9em;transition:transform .45s var(--ease)}
+.builds .links a:hover::after{transform:translate(2px,-2px)}
+.job .meta .k{transition:color .5s ease}
+.job:hover .meta .k{color:#B8913A}
 @media(max-width:899px){.h-main{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center}.job{grid-template-columns:minmax(0,1fr);gap:10px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.craft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.craft figure{grid-column:1/-1}}
 @media(max-width:640px){.h-main{grid-template-columns:minmax(0,1fr)}.arch{justify-self:start;width:min(56%,250px);order:-1}.builds,.early,.craft,.builds .feat{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .aw{padding:16px 0 0;border-left:0;border-top:1px solid rgba(217,180,106,.5)}.seg b{display:none}.ticks span:nth-child(even){visibility:hidden}.bar nav a:not(.keep){display:none}.h-top .l span:not(.ring){display:none}.detail{grid-template-columns:minmax(0,1fr)}.detail .when{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.gfill::after{display:none}.float{animation:none}}
@@ -268,7 +291,7 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
 </header>
 
 <main id="cv">
-  <section class="hero linen" id="top">
+  <section class="hero linen lamp" id="top">
     <div class="h-top wrap" style="width:100%">
       <span class="l"><span class="ring">LH</span><span>Curriculum vitae · Amsterdam</span></span>
       <button class="ghost-btn" id="back2" type="button">Back to the card</button>
@@ -328,7 +351,7 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
             <div style="--c:#2F5A4E"><div class="t">Senior Software Engineer <span>2020 — 2022</span></div><p>Led frontend architecture and primary UI for Data Lab, and architected the migration from legacy ExtJS to React.</p></div>
             <div style="--c:#5C7A70"><div class="t">JavaScript Engineer <span>2016 — 2020</span></div><p>Built React data-exploration interfaces for attribution and partnership insights, and introduced modern frontend tooling.</p></div>
           </div>
-          <div class="case linen">
+          <div class="case linen lamp">
             <div><span class="k">Case study · Data Lab</span><p>A greenfield reporting product: brands drag charts into a sandbox, resize layouts, set metrics, dimensions and filters, and export their own views. Shipped in 2021, faster to load and respond than the report builder it extended.</p></div>
             <div class="aw"><b class="foil">Gold</b><span>Best Data Innovation, first US Partnership Awards, 2022</span></div>
           </div>
@@ -344,7 +367,7 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
     </div>
   </section>
 
-  <section class="band linen next" id="next">
+  <section class="band linen next lamp" id="next">
     <div class="wrap">
       <p class="k">The next chapter</p>
       <p class="big">Leading where design, engineering and AI meet: owning frontend architecture for data-rich products while growing the people who build them.</p>
@@ -360,8 +383,8 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
         <article class="feat">
           <div><span class="tag">Private</span><h4>Live-stream co-op RPG</h4><p>A dungeon RPG played through a Twitch stream: viewers join live parties for dungeons and raid bosses, then loot, craft and trade gear in an auction house.</p><p class="src">Live figures from the game’s database and API logs, 2 Dec 2026. Launched 28 Oct 2026.</p></div>
           <dl class="stats">
-            <div><dt>1,578</dt><dd>runs played</dd></div>
-            <div><dt>~30k</dt><dd>API requests a day on average</dd></div>
+            <div><dt data-count="1578">1,578</dt><dd>runs played</dd></div>
+            <div><dt data-count="30" data-prefix="~" data-unit="k">~30k</dt><dd>API requests a day on average</dd></div>
           </dl>
         </article>
         <article><span class="tag">Private</span><h4>White-label coaching platform</h4><p>Nutrition and training app for fitness clients, run from a multi-coach admin panel where each coach brings their own brand.</p></article>
@@ -378,7 +401,7 @@ ul.dots li:hover::before{background-color:#D9B46A;transform:scale(1.2)}
     </div>
   </section>
 
-  <section class="band linen" id="contact">
+  <section class="band linen lamp" id="contact">
     <footer class="wrap">
       <div><div class="serif">Lukas <em class="foil">Havenga</em></div><div style="margin-top:8px;color:#CFC6B2">Senior Frontend Engineer, Amsterdam</div></div>
       <div class="contact"><a href="mailto:lukas.havenga@hotmail.com">lukas.havenga@hotmail.com</a><a href="https://www.linkedin.com/in/havenga">linkedin.com/in/havenga</a><a href="https://lukashavenga.github.io/me">lukashavenga.github.io/me</a></div>
@@ -427,7 +450,7 @@ const fig = (el, from = 0, dur = 1400) => {
   const n = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), a = Math.round(n * from);
   const step = (t) => {
     const p = Math.min(1, (t - t0) / dur), v = Math.round(a + (n - a) * (1 - (1 - p) ** 3));
-    el.textContent = v.toLocaleString('en-US') + (p === 1 ? suf : '');
+    el.textContent = (el.dataset.prefix || '') + v.toLocaleString('en-US') + (el.dataset.unit || '') + (p === 1 ? suf : '');
     if (p < 1) requestAnimationFrame(step); else delete el.dataset.run;
   };
   requestAnimationFrame(step);
@@ -447,7 +470,7 @@ const sweep = (el, dur = 1600, delay = 0) => {
 function finishOpen(animated) {
   body.classList.remove('intro');
   body.classList.add(animated ? 'open' : 'ready');
-  if (animated && !reduce) { document.querySelectorAll('[data-count]').forEach((n) => fig(n)); const last = $('.h-name .last.split'); if (last) sweep(last, 2600, 500); }
+  if (animated && !reduce) { const last = $('.h-name .last.split'); if (last) sweep(last, 2600, 500); }
   armHl();
   try { history.replaceState(null, '', '#cv'); } catch (e) {}
 }
@@ -525,6 +548,7 @@ const ticks = [];
 for (let y = START; y <= END; y += 2) ticks.push(`<span style="left:${pct(y)}%">${y}</span>`);
 $('#ticks').innerHTML = ticks.join('');
 const detail = $('#detail');
+let shown = false;
 const show = (i) => {
   const r = roles[i];
   track.querySelectorAll('.seg').forEach((s) => s.setAttribute('aria-pressed', String(+s.dataset.i === i)));
@@ -533,6 +557,8 @@ const show = (i) => {
   const t = document.createElement('div'); const s = document.createElement('strong'); s.textContent = r.role; t.append(s, document.createTextNode(` · ${r.co}, ${r.where}`));
   const n = document.createElement('div'); n.textContent = r.note;
   detail.append(w, t, n);
+  if (shown && !reduce) detail.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 500, easing: 'cubic-bezier(.2,.75,.15,1)' });
+  shown = true;
 };
 track.addEventListener('click', (e) => { const b = e.target.closest('.seg'); if (b) show(+b.dataset.i); });
 show(5);
@@ -597,6 +623,52 @@ function armHl() {
   hls.forEach(lineUp);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver((ens) => ens.forEach((en) => { const el = en.target; if (Math.abs(el.clientWidth - +el.dataset.w) > 1) lineUp(el); })); hls.forEach((el) => ro.observe(el)); }
 });
+
+// Sections rise softly into view; counters run when they arrive
+if (!reduce && 'IntersectionObserver' in window) {
+  const rvSel = '.figs > div, h2.sec, .tl .sub, .tl .track, .job, #next .wrap > *, .builds > article, .craft > *, footer > *';
+  const rv = new IntersectionObserver((ens) => ens.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach((n) => fig(n));
+    rv.unobserve(el);
+  }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll(rvSel).forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.matches(rvSel));
+    el.style.setProperty('--rd', Math.min(sibs.indexOf(el), 4));
+    el.classList.add('rv');
+    rv.observe(el);
+  });
+}
+
+// A soft lamp follows the pointer over the dark panels
+if (!reduce) document.querySelectorAll('.lamp').forEach((el) => el.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--lx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--ly', `${e.clientY - r.top}px`);
+}));
+
+// Sticky bar: reading progress and the section you are in
+const spyLinks = [...bar.querySelectorAll('nav a[href^="#"]')].filter((a) => a.id !== 'toCard');
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((ens) => ens.forEach((en) => {
+    if (en.isIntersecting) spyLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  spyLinks.forEach((a) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) spy.observe(t); });
+}
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : '0');
+    if (h > 0 && scrollY >= h - 4) spyLinks.forEach((a, i) => a.classList.toggle('on', i === spyLinks.length - 1));
+  });
+}, { passive: true });
 
 if (location.hash === '#cv') { isOpen = true; finishOpen(false); }
 }
