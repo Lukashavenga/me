@@ -2,25 +2,52 @@
 
 My CV as a small static website: it opens on an engraved business card that turns over and unfolds into the full CV.
 
-Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/) (and on Cloudflare Pages).
+Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 
 ## What's in here
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole site: markup, styles and the card and timeline scripts, no build step |
+| `index.html` | The whole site: markup, styles and scripts in one file, no build step |
 | `bone.jpg`, `board.jpg`, `cotton.webp` | Seamless paper textures: card stock, green board, cotton paper |
 | `portrait.webp` | Portrait used in the CV header |
 | `og.jpg`, `favicon.svg` | Link preview image and icon |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
+## How it behaves
+
+**The card**
+- A soft light passes over the card when it first appears. It tilts towards the pointer, turns over on tap, and morphs into the CV when opened.
+
+**Hover details**
+- The name ripples letter by letter. The gold foil on the last name sweeps again and a gold rule draws underneath.
+- The two testimonials get a highlighter that runs along each line at pen speed. On touch screens it runs once when the quote scrolls into view.
+- The role chips and gold buttons fill with gold from left to right, then a glint runs across them.
+- The portrait lifts off its frame, and the figures tick up again.
+- Bullets and contact links pick up gold.
+- A faint lamp follows the pointer over the dark green panels.
+
+**Scrolling**
+- Sections rise into view as you scroll. The career timeline draws itself when it arrives, and the project stats count up.
+- The sticky bar shows how far you've read and which section you're in.
+
+**Accessibility**
+- Works on phones.
+- With reduced motion turned on, the colour changes stay but the movement is switched off.
+
+**Shortcut**
+- Add `#cv` to the address to skip the card and open the CV directly.
+
 ## Details
 
-- Plain HTML, CSS and a little JavaScript. Fonts come from Google Fonts (Instrument Serif, Cormorant SC, Geist).
-- Works on phones and respects reduced-motion settings.
-- Add `#cv` to the address to skip the card and open the CV directly.
+- Plain HTML, CSS and JavaScript. Fonts come from Google Fonts: Instrument Serif, Cormorant SC, Cormorant Garamond, Geist and Geist Mono.
+- The figures under "Independent builds" are live numbers from the game's database and API logs, dated in the text. Update them by hand in `index.html`.
+- No phone number is published on purpose; contact goes through email or LinkedIn.
 
 ## Deploying
 
 - **GitHub Pages:** the workflow in `.github/workflows/static.yml` publishes the repo root on every push to `main`.
-- **Cloudflare Pages:** connect this repo, production branch `main`, no build command, output directory `/`.
+- **Cloudflare Pages** (optional, for a custom domain):
+  1. Connect this repo with production branch `main`, framework preset None, no build command and output directory `/`.
+  2. Add the domain under Custom domains.
+  3. Update the address on the card and in the `og:image` tag to the new domain.
