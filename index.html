@@ -14,6 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -205,9 +206,7 @@ footer .contact{border-top:0;padding-top:0}
 .h-name .last::after{content:"";position:absolute;left:.06em;right:.04em;bottom:-.05em;height:max(1.5px,.012em);background:linear-gradient(90deg,#A9842F,#F3DFA2 50%,#A9842F);transform:scaleX(0);transform-origin:100% 50%;transition:transform .7s var(--ease)}
 .h-name .last:hover::after{transform:scaleX(1);transform-origin:0 50%;transition-duration:1.2s}
 .h-name .wave .ch{animation:hop 1s cubic-bezier(.3,.6,.25,1) both;animation-delay:calc(var(--k)*55ms)}
-.h-name .first.wave .ch{animation-name:hopc}
 @keyframes hop{30%{transform:translateY(-.08em) rotate(-3deg);filter:brightness(1.3)}62%{transform:translateY(.012em) rotate(.5deg)}100%{transform:none;filter:none}}
-@keyframes hopc{30%{transform:translateY(-.08em) rotate(-3deg);color:#E9CF88}62%{transform:translateY(.012em) rotate(.5deg)}100%{transform:none;color:#F6EFDF}}
 .hl-line{--hl:#DDBB72;padding:.02em .14em;margin:0 -.14em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--hl),var(--hl)) 0 62%/0% 86% no-repeat;transition:background-size .55s cubic-bezier(.4,0,.2,1),color .45s ease}
 .hl.on .hl-line{background-size:100% 86%;transition:background-size var(--dur,.8s) cubic-bezier(.45,.05,.4,1) var(--del,0s),color .5s ease calc(var(--del,0s) + var(--dur,.8s)*.2)}
 .h-quote .hl-line{color:var(--cream)}
@@ -582,7 +581,7 @@ const wave = (w) => {
   if (w.classList.contains('last')) sweep(w, 1500);
   setTimeout(() => w.classList.remove('wave'), 1050 + w.children.length * 55);
 };
-document.querySelectorAll('.h-name .word').forEach((w) => w.addEventListener('pointerenter', () => wave(w)));
+document.querySelectorAll('.h-name .last').forEach((w) => w.addEventListener('pointerenter', () => wave(w)));
 
 // Foil and figures replay on hover
 document.querySelectorAll('.figs div, .case, footer .serif').forEach((c) => c.addEventListener('pointerenter', () => {
@@ -619,7 +618,7 @@ function armHl() {
   hls.forEach((el) => { if (!el.classList.contains('on')) { seen.unobserve(el); seen.observe(el); } });
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-  document.querySelectorAll('.h-name .word').forEach(splitWord);
+  document.querySelectorAll('.h-name .last').forEach(splitWord);
   hls.forEach(lineUp);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver((ens) => ens.forEach((en) => { const el = en.target; if (Math.abs(el.clientWidth - +el.dataset.w) > 1) lineUp(el); })); hls.forEach((el) => ro.observe(el)); }
 });

@@ -20,7 +20,7 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 - A soft light passes over the card when it first appears. It tilts towards the pointer, turns over on tap, and morphs into the CV when opened.
 
 **Hover details**
-- The name ripples letter by letter. The gold foil on the last name sweeps again and a gold rule draws underneath.
+- The last name ripples letter by letter, its gold foil sweeps again and a gold rule draws underneath.
 - The two testimonials get a highlighter that runs along each line at pen speed. On touch screens it runs once when the quote scrolls into view.
 - The role chips and gold buttons fill with gold from left to right, then a glint runs across them.
 - The portrait lifts off its frame, and the figures tick up again.
