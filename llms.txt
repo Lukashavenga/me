@@ -62,7 +62,7 @@ Cape Town · September 2014 to September 2016
 
 Full Facing builds data-driven platforms that combine custom hardware and software. ZaPOP was the company its apps were published under.
 
-GateKeeper (live product): access control for stadiums, festivals and entertainment venues, with ticket validation, fingerprint-linked tickets, turnstile integration, live event dashboards and scanners on Full Facing's own RF mesh network. GateKeeper's site cites more than 180 events at more than 25 venues in South Africa and neighbouring countries; that is a lifetime figure, not limited to Lukas's time.
+GateKeeper (live product): access control for stadiums, festivals and entertainment venues. Handheld and fixed ticket scanners, with fingerprint-linked tickets, run on Full Facing's own RF mesh network and feed live analytics views of each event. GateKeeper's site cites more than 180 events at more than 25 venues in South Africa and neighbouring countries; that is a lifetime figure, not limited to Lukas's time.
 - Built additional management screens, including the infrastructure node manager.
 - Added support for additional stadiums.
 - Set up and managed stadium events week on week.
