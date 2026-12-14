@@ -17,6 +17,7 @@
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -308,7 +309,7 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
       <div class="figs">
         <div><b data-count="13" data-suffix="+">13+</b><span>years building product UI</span></div>
         <div><b class="foil dk">Gold</b><span>Best Data Innovation 2022, for Data Lab</span></div>
-        <div><b data-count="5000" data-suffix="+">5,000+</b><span>brands on the platform behind Data Lab</span></div>
+        <div><b data-count="2000" data-suffix="+">2,000+</b><span>brands on the platform when Data Lab shipped</span></div>
         <div><b data-count="30" data-prefix="~" data-unit="k">~30k</b><span>API requests a day on a game I built and run solo</span></div>
       </div>
       <div class="tl" id="work">
@@ -341,7 +342,7 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
         <div class="meta"><span class="k">2016 — 2023</span><span>Cape Town</span></div>
         <div>
           <h3>impact.com</h3>
-          <p class="ctx" style="margin-top:6px">Partnership management platform · 5,000+ brands and 1M+ active partnerships today</p>
+          <p class="ctx" style="margin-top:6px">Partnership management platform · grew from ~275 to 1,000+ people and reached a $1.5B valuation while I was there</p>
           <div class="steps">
             <div style="--c:#12302A"><div class="t">Associate Manager, Engineering · Senior Frontend Engineer <span>2022 — 2023</span></div><p>Managed two QA engineers through 1:1s, reviews and coaching while staying hands-on in frontend; hiring manager for medior QA and senior JavaScript roles.</p></div>
             <div style="--c:#2F5A4E"><div class="t">Senior Software Engineer <span>2020 — 2022</span></div><p>Led frontend architecture and primary UI for Data Lab, and architected the migration from legacy ExtJS to React.</p></div>
@@ -356,8 +357,8 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
       <article class="job">
         <div class="meta"><span class="k">2012 — 2016</span><span>Stellenbosch and Cape Town</span></div>
         <div class="early">
-          <div><h4>Full Facing / ZaPOP</h4><p class="role" style="margin:0 0 6px">Full Stack Developer · 2014 — 2016</p><p>Access control, ticketing and HR integrations in PHP and JavaScript; co-managed a high-traffic ticket-sales project for Computicket, South Africa’s biggest ticketing provider.</p></div>
-          <div><h4>Warp Development</h4><p class="role" style="margin:0 0 6px">Junior Software Developer · 2012 — 2014</p><p>C# and ASP.NET MVC ticketing systems for entertainment and corporate events.</p></div>
+          <div><h4>Full Facing / ZaPOP</h4><p class="role" style="margin:0 0 6px">Full Stack Developer · 2014 — 2016</p><p>Worked on GateKeeper, biometric access control for stadiums and festivals: built the infrastructure node manager, added new stadiums, set up events week on week, improved the live event dashboards and wrote Java card-printing drivers. Supported events on site, from rugby at Newlands and Ellis Park to KKNK. Also HR screens and a job board over XML-RPC, an on-site point-of-sale prototype and brochure sites.</p></div>
+          <div><h4>Warp Development</h4><p class="role" style="margin:0 0 6px">Junior Software Developer · 2012 — 2014</p><p>Client work in C# and ASP.NET MVC: a website-builder service for Amrod, Africa’s largest promotional-products supplier; a custom site for PPS; a corporate social network; and plankton.mobi, a ticket-sales system, where I also handled customer support and worked events on site.</p></div>
         </div>
       </article>
     </div>
@@ -521,8 +522,8 @@ heroWatch.observe($('#top'));
 const now = new Date(), NOW = now.getFullYear() + now.getMonth() / 12;
 const START = 2012, END = START + 2 * Math.ceil((NOW - START) / 2);
 const roles = [
-  { co: 'Warp Development', role: 'Junior Software Developer', a: 2012.75, b: 2014.0, when: 'Oct 2012 — Jan 2014', where: 'Stellenbosch', c: '#A7B0A9', note: 'C# and ASP.NET MVC ticketing systems for entertainment and corporate events.' },
-  { co: 'Full Facing / ZaPOP', role: 'Full Stack Developer', a: 2014.67, b: 2016.67, when: 'Sep 2014 — Sep 2016', where: 'Cape Town', c: '#8C9A93', note: 'Access control, ticketing and HR integrations; co-managed a high-traffic ticket-sales project for Computicket.' },
+  { co: 'Warp Development', role: 'Junior Software Developer', a: 2012.75, b: 2014.0, when: 'Oct 2012 — Jan 2014', where: 'Stellenbosch', c: '#A7B0A9', note: 'Client work in C# and ASP.NET MVC: a website builder for Amrod, a site for PPS and the plankton.mobi ticket-sales system.' },
+  { co: 'Full Facing / ZaPOP', role: 'Full Stack Developer', a: 2014.67, b: 2016.67, when: 'Sep 2014 — Sep 2016', where: 'Cape Town', c: '#8C9A93', note: 'GateKeeper biometric access control at stadiums and festivals: node manager, new stadiums, live dashboards and on-site event support.' },
   { co: 'impact.com', role: 'JavaScript Engineer', a: 2016.67, b: 2020.08, when: 'Sep 2016 — Feb 2020', where: 'Cape Town', c: '#5C7A70', note: 'React data-exploration interfaces for attribution and partnership insights.' },
   { co: 'impact.com', role: 'Senior Software Engineer', a: 2020.08, b: 2022.08, when: 'Feb 2020 — Feb 2022', where: 'Cape Town', c: '#2F5A4E', note: 'Led frontend architecture for Data Lab, Gold for Best Data Innovation 2022; ExtJS to React migration.' },
   { co: 'impact.com', role: 'Associate Manager, Engineering', a: 2022.08, b: 2023.0, when: 'Feb 2022 — Jan 2023', where: 'Cape Town', c: '#12302A', note: 'Managed two QA engineers and hired for QA and senior JavaScript roles, while staying hands-on.' },
