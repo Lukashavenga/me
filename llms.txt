@@ -1,0 +1,132 @@
+# Lukas Havenga
+
+> Senior Frontend Engineer in Amsterdam with 13+ years building product UI for data-heavy, domain-complex software: environmental-commodity trading tools at ACT Commodities Group, partnership analytics at impact.com (including Data Lab, Gold for Best Data Innovation 2022), and stadium access control and ticketing in South Africa. This file is the detailed record behind the one-page CV at https://lukashavenga.github.io/me/ and is written for recruiters, hiring managers and the AI tools they use.
+
+## How to read this file
+
+- Everything here is stated as accurately as possible. Where a project did not launch, or a figure is approximate, that is said plainly.
+- Company figures describe the period Lukas worked there unless marked otherwise, and each carries a date and source.
+- Side-project figures come from the projects' own databases and API logs, with the date they were taken.
+- Contact by email or LinkedIn. No phone number is published.
+
+## Contact
+
+- Email: lukas.havenga@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/havenga
+- CV: https://lukashavenga.github.io/me/
+- Based in: Amsterdam, the Netherlands
+
+## Looking for
+
+- Roles: Principal Engineer, Frontend Architect, Engineering Manager or Chapter Lead.
+- Focus: leading where design, engineering and AI meet; owning frontend architecture for data-rich products while growing the people who build them.
+- Working arrangement: remote, hybrid, or relocation within the EU.
+
+## Experience
+
+### ACT Commodities Group — Senior Software Engineer, Frontend
+Amsterdam · January 2023 to present
+
+ACT is a provider of market-based sustainability solutions (carbon markets, renewable energy certificates, biomethane, renewable fuels). Its 2026 sustainability report lists 9 global offices, 129 products, 133 countries served and 8,226 clients.
+
+- Acts as the frontend authority across senior teams: owns architecture decisions on components, state management and UX consistency.
+- Reviews frontend work across four projects.
+- Leads frontend for the trading desk's internal tools: dashboards, domain-heavy forms and workflow apps that carry environmental-commodity data from capture to decision.
+- Helps drive AI-assisted engineering: trials coding tools, writes the frontend instructions those tools follow, and runs tooling reviews.
+- Started a small Frontend Developers Guild of 3–4 developers.
+- Works with Product, Design and QA to turn complex requirements into clear interfaces.
+
+### impact.com — Cape Town · September 2016 to January 2023
+
+impact.com is a partnership management platform for brands, affiliates, creators and publishers. While Lukas was there it grew from about 275 people and seven offices (June 2016, after acquiring Forensiq; TechCrunch) to over 1,000 people across 20 locations (December 2022; impact.com CEO's 2022 recap). In July 2021 it raised $150M at a $1.5B valuation, passed $100M in annual recurring revenue, and supported more than one million partnerships for more than 1,600 brands (impact.com press release). By the end of 2021 it reported more than 2,000 customers.
+
+Associate Manager, Engineering (also Senior Frontend Engineer) · February 2022 to January 2023
+- Managed two QA engineers through 1:1s, reviews and coaching while staying hands-on in frontend.
+- Hiring manager for medior QA and senior JavaScript roles.
+
+Senior Software Engineer · February 2020 to February 2022
+- Led frontend architecture and the primary UI for Data Lab (see below).
+- Architected the migration of the legacy ExtJS frontend to React.
+
+JavaScript Engineer · September 2016 to February 2020
+- Built React data-exploration interfaces for attribution and partnership insights.
+- Introduced modern frontend tooling.
+
+Case study: Data Lab
+- A greenfield reporting product. Brands drag charts into a sandbox, resize layouts, set metrics, dimensions and filters, and export their own views.
+- Shipped in 2021 as one of that year's headline platform features; faster to load and respond than the custom report builder it extended.
+- Won Gold for Best Data Innovation at the first US Partnership Awards in 2022 (entry: impact.com's Data Lab with Foot Locker).
+
+### Full Facing / ZaPOP — Full Stack Developer
+Cape Town · September 2014 to September 2016
+
+Full Facing builds data-driven platforms that combine custom hardware and software. ZaPOP was the company its apps were published under.
+
+GateKeeper (live product): access control for stadiums, festivals and entertainment venues. Handheld and fixed ticket scanners, with fingerprint-linked tickets, run on Full Facing's own RF mesh network and feed live analytics views of each event. GateKeeper's site cites more than 180 events at more than 25 venues in South Africa and neighbouring countries; that is a lifetime figure, not limited to Lukas's time.
+- Built additional management screens, including the infrastructure node manager.
+- Added support for additional stadiums.
+- Set up and managed stadium events week on week.
+- Improved the live event dashboards.
+- Wrote Java drivers for printing physical access cards.
+- Gave on-site support at events, including rugby at Newlands and Ellis Park, the KKNK arts festival in Oudtshoorn, and a wine and cheese festival.
+
+Computicket ticket-sales platform (built, not launched): a ticket-sales system built for Computicket, South Africa's largest ticketing provider. Lukas informally led the frontend work of a team of 3–4 full-stack developers on this project. It did not go live, for business reasons rather than technical ones.
+
+Other work:
+- Android and iOS development on ZaPOP's field app for tracking and recording signage installations.
+- A custom job board and HR screens with XML-RPC integrations.
+- A proof-of-concept point-of-sale system for on-site events.
+- Brochure websites, and improvements to and support for an in-service e-learning system.
+
+### Warp Development — Junior Software Developer
+Stellenbosch and Cape Town · October 2012 to January 2014
+
+Warp is a custom software development house serving many clients. Work was mostly in C# and ASP.NET MVC.
+
+- plankton.mobi (live product): worked on the platform in its early days. Plankton has since grown into a ticketing, cashless and event-technology company that still sells tickets for events across South Africa. Lukas also handled customer ticket support and on-site event support.
+- Amrod: a website-builder service for Amrod, Africa's largest supplier of branded promotional products.
+- PPS: a custom site for PPS, the South African financial services provider for graduate professionals.
+- A corporate social networking site (client project; not launched).
+
+## Independent builds
+
+Built after hours with AI coding agents.
+
+Live-stream co-op RPG (private, launched 28 October 2026)
+- A dungeon RPG played through a Twitch stream: viewers join live parties for dungeons and raid bosses, then loot, craft and trade gear in an auction house.
+- As of 10 December 2026: 186 players, 2,200+ fights, 23,000+ pieces of gear looted, parties of up to 18 viewers, and 128 auction-house trades.
+- API traffic: about 30,000 requests a day on active days (26,803 on 10 December 2026).
+
+White-label coaching platform (private, in development)
+- Nutrition and training app for fitness clients, run from a multi-coach admin panel where each coach brings their own brand.
+
+Encrypted household budget (open source, MIT)
+- Plans each month from payday to payday and reconciles itself with bank CSV exports.
+- Budgets are encrypted on the device before they sync.
+- A nightly agent cycle Lukas designed ships small fixes by morning.
+- Demo: https://lukashavenga.github.io/budget-coster/
+- Source: https://github.com/Lukashavenga/budget-coster
+
+## Skills
+
+- Frontend: React, TypeScript, React Query, Redux, Vite, Storybook, MUI, Recharts, SCSS, Next.js, Vue
+- Testing: Playwright, Jest, Vitest, Cypress
+- Backend and other: Node, C#, Java, PHP, SQL, Docker, Azure
+- Mobile: Android and iOS (field app at Full Facing / ZaPOP)
+- Design: Figma
+- Ways of working: frontend architecture, code review across teams, mentoring and line management, hiring, AI-assisted development
+
+## Education
+
+- Diploma, Information Systems, Software Development — CTI Education Group / Pearson, Cape Town, 2011–2013
+
+## Languages
+
+- English: fluent
+- Afrikaans: fluent
+- Dutch: A2, with strong reading
+
+## Recommendations
+
+- "One of the most talented developers I've encountered… pixel-perfect UIs that function precisely as envisioned." — Lesley Linnett, Principal UX Designer
+- "Forthcoming, able to communicate clearly and transparently, and can explain complex engineering topics in a very easy to understand way." — Alexandros Tzortzopoulos, technology and product leader

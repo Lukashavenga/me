@@ -12,6 +12,7 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 | `bone.jpg`, `board.jpg`, `cotton.webp` | Seamless paper textures: card stock, green board, cotton paper |
 | `portrait.webp` | Portrait used in the CV header |
 | `og.jpg`, `favicon.svg` | Link preview image and icon |
+| `llms.txt` | The detailed career record behind the CV, written for recruiters and the AI tools they use |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
 ## How it behaves
@@ -39,6 +40,8 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 - Add `#cv` to the address to skip the card and open the CV directly.
 
 ## Details
+
+- The CV stays a one-page summary. The fuller story (every project, team sizes, what launched and what didn't, dated figures with sources) lives in `llms.txt`, which anyone can read, so it is written to the same standard as the CV.
 
 - Plain HTML, CSS and JavaScript. Fonts come from Google Fonts: Instrument Serif, Cormorant SC, Cormorant Garamond, Geist and Geist Mono.
 - The figures under "Independent builds" are live numbers from the game's database and API logs, dated in the text. Update them by hand in `index.html`.
