@@ -22,7 +22,7 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 **The card**
 - A soft light passes over the card when it first appears. It tilts towards the pointer and turns over on tap.
 - Opening it flips the card up to show a special reverse: the Apollo engraving in pale line on the green board. In the same movement the board grows to fill the screen while the engraving swells and fades, and the CV rises in underneath.
-- The engraving comes back twice, quietly: a small hint in the top corner of the green hero, and in black line in the corner of the last cream section.
+- The engraving comes back twice, quietly: a faint bust of Apollo at the top of the green hero, beside the Back to the card button, and in black line in the corner of the last cream section.
 
 **Hover details**
 - The gold foil on the last name sweeps again and a gold rule draws underneath.
