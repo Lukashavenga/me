@@ -1,6 +1,6 @@
 # Lukas Havenga — CV
 
-My CV as a small static website: it opens on an engraved business card that turns over and unfolds into the full CV.
+My CV as a small static website: it opens on an engraved business card that flips over and grows into the full CV.
 
 Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 
@@ -11,6 +11,8 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 | `index.html` | The whole site: markup, styles and scripts in one file, no build step |
 | `bone.jpg`, `board.jpg`, `cotton.webp` | Seamless paper textures: card stock, green board, cotton paper |
 | `portrait.webp` | Portrait used in the CV header |
+| `engrave.jpg` | Hendrick Goltzius's engraving of the Apollo Belvedere (c. 1592, The Met, public domain), turned into pale line art |
+| `engrave-ink.webp` | The same engraving as black line art, for the cream section near the end |
 | `og.jpg`, `favicon.svg` | Link preview image and icon |
 | `llms.txt` | The detailed career record behind the CV, written for recruiters and the AI tools they use |
 | `_headers` | Cache and security headers for Cloudflare Pages |
@@ -18,7 +20,9 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 ## How it behaves
 
 **The card**
-- A soft light passes over the card when it first appears. It tilts towards the pointer, turns over on tap, and morphs into the CV when opened.
+- A soft light passes over the card when it first appears. It tilts towards the pointer and turns over on tap.
+- Opening it flips the card up to show a special reverse: the Apollo engraving in pale line on the green board. In the same movement the board grows to fill the screen while the engraving swells and fades, and the CV rises in underneath.
+- The engraving comes back once, quietly, in black line in the corner of the last cream section.
 
 **Hover details**
 - The gold foil on the last name sweeps again and a gold rule draws underneath.

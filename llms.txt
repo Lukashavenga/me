@@ -128,5 +128,10 @@ Encrypted household budget (open source, MIT)
 
 ## Recommendations
 
-- "One of the most talented developers I've encountered… pixel-perfect UIs that function precisely as envisioned." — Lesley Linnett, Principal UX Designer
-- "Forthcoming, able to communicate clearly and transparently, and can explain complex engineering topics in a very easy to understand way." — Alexandros Tzortzopoulos, technology and product leader
+Both are public LinkedIn recommendations on https://www.linkedin.com/in/havenga (Recommendations section), quoted in full.
+
+Lesley Linnett — Principal UX Designer at impact.com. Worked with Lukas on different teams. LinkedIn, 10 July 2025:
+"Having worked alongside Lukas for over five years on a report builder project, I can confidently say he's an indispensable asset to any team. Beyond being a genuinely collaborative and agreeable colleague, Lukas stands out as one of the most talented developers I've encountered in my career. He possesses a remarkable ability to transform initial mocks, prototypes, and overarching visions into pixel-perfect UIs that function precisely as envisioned. His dedication to both aesthetic fidelity and functional accuracy makes him truly exceptional."
+
+Alexandros Tzortzopoulos — Global Director of IT at ACT Commodities Group (2023–2025), now a Chief Technology Officer. Senior to Lukas but not his manager. LinkedIn, 5 August 2025:
+"Having worked together with Lukas at ACT was a great privilege. He's forthcoming, able to communicate clearly and transparently, and can explain complex engineering topics in a very easy to understand way. On top of all that, he's fun to work with! On more than one occasion Lukas took the initiative to bring feedback for improving the way we worked as a team on behalf of not only himself but the rest of the team as well, something that I really appreciated as it was always constructive and focused towards improvement. Last but not least, Lukas is an extremely reliable person that any organization would be lucky to have on their side."

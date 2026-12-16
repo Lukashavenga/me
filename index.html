@@ -14,6 +14,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" title="Detailed career record" href="llms.txt">
 
+
+
+
+
+
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -76,10 +82,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost-btn:hover{border-color:var(--gold);color:var(--gold)}
 .cta{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .hint{position:relative;margin:-14px 0 0;color:rgba(241,234,218,.62);font-size:14px;text-align:center}
-.morph{position:fixed;z-index:40;display:none;overflow:hidden;pointer-events:none}
-.morph i{position:absolute;inset:0}
-.morph .m-paper{background:#EEE7D6 url(bone.jpg) 0 0/360px}
-.morph .m-linen{background:var(--spruce) url(board.jpg) 0 0/480px}
+.flip{position:fixed;inset:0;z-index:40;display:none;pointer-events:none;perspective:1400px}
+.flip.on{display:block}
+.fl-rot{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.fl-front,.fl-back{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl-front{container-type:inline-size}
+.fl-front .face{pointer-events:none}
+.fl-back{inset:0;overflow:hidden;background:var(--spruce) url(board.jpg) 0 0/480px;transform:rotateX(180deg)}
+.fl-art{position:absolute;background:url(engrave.jpg) 0 0/100% 100% no-repeat;mix-blend-mode:screen;will-change:transform,opacity;-webkit-mask:linear-gradient(180deg,transparent,#000 5%,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 5%,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.fl-lift{position:absolute;box-shadow:0 22px 46px -10px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.35)}
+.fl-edge{position:absolute;box-shadow:inset 0 0 0 1px rgba(241,234,218,.12),inset 0 1px 0 rgba(255,244,214,.14)}
+.fl-frame{position:absolute;border:1px solid rgba(217,180,106,.42);border-radius:2px;box-shadow:inset 0 0 0 3px rgba(18,48,42,.35)}
+.fl-shine{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,214,.16),rgba(6,17,15,.5))}
 #cv{visibility:hidden}
 body.open #cv,body.ready #cv{visibility:visible}
 body.open .stage,body.ready .stage{opacity:0;visibility:hidden}
@@ -95,10 +109,18 @@ body.open .stage,body.ready .stage{opacity:0;visibility:hidden}
 .h-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end;padding-block:clamp(28px,5vw,56px)}
 .h-name{margin:0;font-size:clamp(64px,11.5vw,168px);line-height:.84;letter-spacing:-.02em;color:#F6EFDF}
 .h-name em{display:block;font-style:italic}
-.h-lede{max-width:34em;margin:22px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#E4DCC9}
+.h-role{margin:28px 0 0;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.h-lede{max-width:25em;margin:10px 0 0;font-size:clamp(19px,1.9vw,24px);line-height:1.4;font-weight:450;color:#F6EFDF;text-wrap:balance}
+.h-lede span{display:block}
+.h-lede span+span{margin-top:2px;color:#CFC6B2;font-weight:400}
 .h-quote{margin:26px 0 0;max-width:30em;padding-top:16px;border-top:1px solid rgba(217,180,106,.35)}
 .h-quote p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.3;color:var(--cream)}
-.h-quote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:#CFC6B2}
+.h-quote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#CFC6B2}
+cite b{font-weight:600;color:inherit}
+.h-quote cite b{color:#F6EFDF}
+.cite-meta{display:block;margin-top:3px;font-size:13px;opacity:.85}
+.cite-meta a{color:inherit;text-decoration-color:rgba(217,180,106,.6);text-underline-offset:3px}
+.cite-meta a:hover{color:var(--gold)}
 .arch{position:relative;justify-self:end;width:min(100%,380px);aspect-ratio:19/25}
 .arch::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:1px solid var(--gold);border-radius:999px 999px 6px 6px}
 .arch img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 6px 6px}
@@ -243,6 +265,13 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
 .builds .links a:hover::after{transform:translate(2px,-2px)}
 .job .meta .k{transition:color .5s ease}
 .job:hover .meta .k{color:#B8913A}
+.b-art{position:relative}
+.b-art>.wrap{position:relative;z-index:1}
+.c-art{position:absolute;z-index:0;left:0;bottom:0;width:min(46vw,560px);height:300px;pointer-events:none;background:url(engrave-ink.webp) no-repeat left -60px top 72px/600px auto;mix-blend-mode:multiply;opacity:.26;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 96%),linear-gradient(90deg,transparent 2%,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 40%,transparent 96%),linear-gradient(90deg,transparent 2%,#000 30%);mask-composite:intersect}
+@media(max-width:899px){.c-art{left:auto;right:0;width:300px;height:170px;background-position:right -70px top 40px;background-size:380px auto;-webkit-mask:linear-gradient(180deg,#000 50%,transparent 100%),linear-gradient(90deg,transparent,#000 35%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 50%,transparent 100%),linear-gradient(90deg,transparent,#000 35%);mask-composite:intersect}}
+@media(max-width:640px){.b-art{padding-bottom:110px}.c-art{height:190px;background-position:right -70px top 60px}}
+.credit{flex-basis:100%;margin:6px 0 0;font-size:12px;color:#9FA79E}
+.credit a{color:inherit;text-underline-offset:2px}
 @media(max-width:899px){.h-main{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center}.job{grid-template-columns:minmax(0,1fr);gap:10px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.craft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.craft figure{grid-column:1/-1}}
 @media(max-width:640px){.h-main{grid-template-columns:minmax(0,1fr)}.arch{justify-self:start;width:min(56%,250px);order:-1}.builds,.early,.craft,.builds .feat{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .aw{padding:16px 0 0;border-left:0;border-top:1px solid rgba(217,180,106,.5)}.seg b{display:none}.ticks span:nth-child(even){visibility:hidden}.bar nav a:not(.keep){display:none}.h-top .l span:not(.ring){display:none}.detail{grid-template-columns:minmax(0,1fr)}.detail .when{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.gfill::after{display:none}.float{animation:none}}
@@ -276,7 +305,7 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
   </div>
 </div>
 
-<div class="morph" id="morph" aria-hidden="true"><i class="m-paper"></i><i class="m-linen"></i></div>
+<div class="flip" id="flip" aria-hidden="true"></div>
 
 <header class="bar linen" id="bar">
   <span class="ring">LH</span>
@@ -292,8 +321,9 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
     <div class="h-main wrap" style="width:100%">
       <div>
         <h1 class="h-name serif"><span class="sr">Lukas Havenga</span><span class="rise" style="--i:0" aria-hidden="true"><span class="word first">Lukas</span></span><em class="rise" style="--i:1" aria-hidden="true"><span class="word last foil">Havenga</span></em></h1>
-        <p class="h-lede rise" style="--i:2">Senior Frontend Engineer. Thirteen years turning data-heavy, domain-complex problems into interfaces people trust, and building the standards and teams behind them.</p>
-        <blockquote class="h-quote rise" style="--i:3"><p class="hl">“One of the most talented developers I’ve encountered… pixel-perfect UIs that function precisely as envisioned.”</p><cite>Lesley Linnett, Principal UX Designer</cite></blockquote>
+        <p class="h-role rise" style="--i:2">Senior Frontend Engineer · 13 years</p>
+        <p class="h-lede rise" style="--i:2"><span>I build interfaces people trust for complex, data-heavy products,</span> <span>and the standards and teams behind them.</span></p>
+        <blockquote class="h-quote rise" style="--i:3"><p class="hl">“Lukas stands out as one of the most talented developers I’ve encountered in my career.”</p><cite><b>Lesley Linnett</b>, Principal UX Designer at impact.com<span class="cite-meta">Worked alongside Lukas for five years on the report builder · <a href="https://www.linkedin.com/in/havenga/details/recommendations/">LinkedIn recommendation, July 2025</a></span></cite></blockquote>
       </div>
       <div class="arch rise" style="--i:2"><img src="portrait.webp" alt="Portrait of Lukas Havenga"></div>
     </div>
@@ -386,11 +416,12 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
     </div>
   </section>
 
-  <section class="band" style="padding-top:0">
+  <section class="band b-art" style="padding-top:0">
+    <div class="c-art" aria-hidden="true"></div>
     <div class="wrap craft">
       <div><h4>Toolkit</h4><p>React, TypeScript, React Query, Redux, Vite, Storybook, MUI, Recharts, SCSS, Figma, Playwright, Jest, Vitest, Cypress, Node, Next.js, Vue, C#, Java, PHP, SQL, Docker, Azure</p></div>
       <div><h4>Education</h4><p>Diploma, Information Systems, Software Development<br>CTI Education Group / Pearson, Cape Town, 2011 — 2013</p><h4 style="margin-top:18px">Languages</h4><p>English and Afrikaans, fluent<br>Dutch, A2 with strong reading</p></div>
-      <figure style="margin:0"><blockquote class="hl">“Forthcoming, able to communicate clearly and transparently, and can explain complex engineering topics in a very easy to understand way.”</blockquote><cite>Alexandros Tzortzopoulos, technology and product leader</cite></figure>
+      <figure style="margin:0"><blockquote class="hl">“He’s forthcoming, able to communicate clearly and transparently, and can explain complex engineering topics in a very easy to understand way.”</blockquote><cite><b>Alexandros Tzortzopoulos</b>, Global Director of IT at ACT, 2023–2025<span class="cite-meta">Senior colleague, now a CTO · <a href="https://www.linkedin.com/in/havenga/details/recommendations/">LinkedIn recommendation, August 2025</a></span></cite></figure>
     </div>
   </section>
 
@@ -399,6 +430,7 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
       <div><div class="serif">Lukas <em class="foil">Havenga</em></div><div style="margin-top:8px;color:#CFC6B2">Senior Frontend Engineer, Amsterdam</div></div>
       <div class="contact"><a href="mailto:lukas.havenga@hotmail.com">lukas.havenga@hotmail.com</a><a href="https://www.linkedin.com/in/havenga">linkedin.com/in/havenga</a><a href="https://lukashavenga.github.io/me">lukashavenga.github.io/me</a></div>
       <button class="gold-btn gfill" id="back3" type="button">Back to the card</button>
+      <p class="credit">Engraving: Hendrick Goltzius, <a href="https://www.metmuseum.org/art/collection/search/937065">Apollo Belvedere</a>, c. 1592. The Met, public domain.</p>
     </footer>
   </section>
 </main>
@@ -406,7 +438,7 @@ h2.sec.rv:not(.in)::after{transform:scaleX(0)}
 <script>
 {
 const $ = (s) => document.querySelector(s);
-const body = document.body, card = $('#card'), tilt = $('#tilt'), hold = $('#hold'), morph = $('#morph'), stage = $('#stage');
+const body = document.body, card = $('#card'), tilt = $('#tilt'), hold = $('#hold'), stage = $('#stage');
 const front = $('#front'), back = $('#back');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let turned = false, isOpen = false, busy = false;
@@ -461,37 +493,99 @@ function finishOpen(animated) {
   try { history.replaceState(null, '', '#cv'); } catch (e) {}
 }
 
+// Card to CV in one movement: the card flips up to show its reverse, Apollo
+// engraved on the green board; the board grows to fill the screen while the
+// engraving swells and fades, and the CV rises in underneath.
+const flip = $('#flip');
+new Image().src = 'engrave.jpg';
+const EW = 1600, EH = 853, FX = 0.37, FY = 0.36; // engraving size; focal point at Apollo's neck
+const mk = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.toFixed(2) + 'px']));
+
 function openCV() {
   if (isOpen || busy) return;
   isOpen = true;
+  tilt.style.transition = 'none';
   tilt.style.transform = '';
-  if (reduce) { finishOpen(false); body.classList.add('open'); return; }
+  if (reduce) { tilt.style.transition = ''; finishOpen(false); body.classList.add('open'); return; }
   busy = true;
-  const from = card.getBoundingClientRect();
   window.scrollTo(0, 0);
-  const hero = $('#top');
-  const toH = Math.min(hero.offsetHeight || innerHeight, innerHeight);
-  const paper = morph.querySelector('.m-paper'), linen = morph.querySelector('.m-linen');
-  paper.style.opacity = 1;
-  Object.assign(morph.style, { display: 'block', left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', borderRadius: '4px' });
+  const c = card.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+  const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+  const rad = parseFloat(getComputedStyle(front).borderTopLeftRadius) || 4;
+
+  const face = (turned ? back : front).cloneNode(true);
+  face.removeAttribute('id');
+  face.removeAttribute('aria-label');
+  face.style.transform = 'none';
+  face.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  face.querySelectorAll('a,button').forEach((el) => { el.tabIndex = -1; });
+
+  // The engraving covers the card, and is drawn at its final, grown size so it stays sharp.
+  const aw = c.width * 0.94, ah = aw * EH / EW;
+  const fx = cx - aw / 2 + aw * FX, fy = c.bottom - ah + ah * FY;
+  const G = 1 + 0.6 * (Math.max(vw / c.width, vh / c.height) - 1);
+  const inset = c.width * 0.035;
+
+  flip.textContent = '';
+  flip.style.perspectiveOrigin = `${cx}px ${cy}px`;
+  const rot = mk('div', 'fl-rot');
+  rot.style.transformOrigin = `${cx}px ${cy}px`;
+  const fr = mk('div', 'fl-front');
+  Object.assign(fr.style, px({ left: c.left, top: c.top, width: c.width, height: c.height }));
+  fr.append(face);
+  const bk = mk('div', 'fl-back');
+  bk.style.transformOrigin = `${cx}px ${cy}px`;
+  const art = mk('i', 'fl-art');
+  Object.assign(art.style, px({ left: fx - aw * G * FX, top: fy - ah * G * FY, width: aw * G, height: ah * G }));
+  art.style.transformOrigin = `${FX * 100}% ${FY * 100}%`;
+  const frame = mk('i', 'fl-frame');
+  Object.assign(frame.style, px({ left: c.left + inset, top: c.top + inset, width: c.width - inset * 2, height: c.height - inset * 2 }));
+  const shine = mk('i', 'fl-shine');
+  const edge = mk('i', 'fl-edge'), lift = mk('i', 'fl-lift');
+  const box = px({ left: c.left, top: c.top, width: c.width, height: c.height });
+  Object.assign(edge.style, box);
+  Object.assign(lift.style, box, { borderRadius: rad + 'px', opacity: 0 });
+  bk.append(art, frame, edge, shine);
+  rot.append(fr, bk);
+  flip.append(lift, rot);
+  flip.classList.add('on');
   card.style.visibility = 'hidden';
-  const ease = 'cubic-bezier(.75,0,.2,1)';
-  const anim = morph.animate([
-    { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', borderRadius: '4px' },
-    { left: '0px', top: '0px', width: innerWidth + 'px', height: toH + 'px', borderRadius: '0px' }
-  ], { duration: 950, easing: ease, fill: 'forwards' });
-  paper.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, delay: 120, easing: 'ease', fill: 'forwards' });
-  anim.finished.then(() => {
+
+  const FLIP = 800, GROW_AT = 640, GROW = 660, OPEN_AT = GROW_AT + GROW - 80, FADE = 580;
+  const EASE = 'cubic-bezier(.62,0,.32,1)';
+  const ctl = [$('.cta'), $('.hint')].map((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease', fill: 'forwards' }));
+  rot.animate([
+    { transform: 'translate3d(0, 0, 0) rotateX(0deg)' },
+    { transform: 'translate3d(0, -10px, 120px) rotateX(90deg)' },
+    { transform: 'translate3d(0, 0, 0) rotateX(180deg)' }
+  ], { duration: FLIP, easing: EASE, fill: 'forwards' });
+  shine.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: FLIP, easing: EASE, fill: 'forwards' });
+  const from = `inset(${c.top.toFixed(2)}px ${(vw - c.right).toFixed(2)}px ${(vh - c.bottom).toFixed(2)}px ${c.left.toFixed(2)}px round ${rad}px)`;
+  bk.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
+    { duration: GROW, delay: GROW_AT, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
+  [frame, edge].forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: GROW_AT, easing: 'ease-out', fill: 'forwards' }));
+  lift.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: GROW_AT + 200, easing: 'linear', fill: 'forwards' });
+  art.animate([
+    { transform: `scale(${(1 / G).toFixed(4)})`, opacity: 1 },
+    { opacity: 0.85, offset: 0.4 },
+    { transform: 'scale(1)', opacity: 0 }
+  ], { duration: GROW + FADE - 280, delay: GROW_AT, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' });
+
+  setTimeout(() => {
     finishOpen(true);
-    morph.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 250, fill: 'forwards' }).finished.then(() => {
-      morph.style.display = 'none';
-      morph.getAnimations().forEach((a) => a.cancel());
-      paper.getAnimations().forEach((a) => a.cancel());
-      card.style.visibility = '';
-      busy = false;
-      $('#back2').focus({ preventScroll: true });
-    });
-  });
+    bk.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-in-out', fill: 'forwards' })
+      .finished.then(() => {
+        flip.classList.remove('on');
+        flip.textContent = '';
+        card.style.visibility = '';
+        tilt.style.transition = '';
+        ctl.forEach((a) => a.cancel());
+        busy = false;
+        $('#back2').focus({ preventScroll: true });
+      });
+  }, OPEN_AT);
 }
 
 function closeCV() {
