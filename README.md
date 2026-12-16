@@ -11,6 +11,7 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 | `index.html` | The whole site: markup, styles and scripts in one file, no build step |
 | `bone.jpg`, `board.jpg`, `cotton.webp` | Seamless paper textures: card stock, green board, cotton paper |
 | `portrait.webp` | Portrait used in the CV header |
+| `engrave.jpg` | Hendrick Goltzius's engraving of the Apollo Belvedere (c. 1592, The Met, public domain), turned into pale line art |
 | `og.jpg`, `favicon.svg` | Link preview image and icon |
 | `llms.txt` | The detailed career record behind the CV, written for recruiters and the AI tools they use |
 | `_headers` | Cache and security headers for Cloudflare Pages |
@@ -18,7 +19,8 @@ Live at [lukashavenga.github.io/me](https://lukashavenga.github.io/me/).
 ## How it behaves
 
 **The card**
-- A soft light passes over the card when it first appears. It tilts towards the pointer, turns over on tap, and morphs into the CV when opened.
+- A soft light passes over the card when it first appears. It tilts towards the pointer and turns over on tap.
+- Opening it folds the card into seven strips that open across the screen like a concertina, carrying the Apollo engraving. The name thickens as one word, then the panels turn away to reveal the CV.
 
 **Hover details**
 - The gold foil on the last name sweeps again and a gold rule draws underneath.
